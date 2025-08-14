@@ -1,6 +1,11 @@
 C:\Users\nguye\Uigame\publish\Uigame.exe
+C:\Users\nguye\Uigame\publish\publish\web.config
 C:\Users\nguye\Uigame\publish\appsettings.Development.json
 C:\Users\nguye\Uigame\publish\appsettings.json
+C:\Users\nguye\Uigame\publish\publish\appsettings.Development.json
+C:\Users\nguye\Uigame\publish\publish\appsettings.json
+C:\Users\nguye\Uigame\publish\publish\Uigame.deps.json
+C:\Users\nguye\Uigame\publish\publish\Uigame.runtimeconfig.json
 C:\Users\nguye\Uigame\publish\Uigame.dll
 C:\Users\nguye\Uigame\publish\Uigame.runtimeconfig.json
 C:\Users\nguye\Uigame\publish\Uigame.pdb

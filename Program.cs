@@ -48,12 +48,11 @@ using (var scope = app.Services.CreateScope())
 // Use CORS
 app.UseCors(MyAllowSpecificOrigins);
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
 // app.UseHttpsRedirection(); // Không bắt buộc
 
 app.MapControllers();

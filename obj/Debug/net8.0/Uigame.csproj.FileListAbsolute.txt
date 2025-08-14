@@ -177,3 +177,8 @@ C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\appsettings.json
 C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\Uigame.deps.json
 C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\Uigame.runtimeconfig.json
 C:\Users\nguye\Uigame\obj\Debug\net8.0\Uigame.sourcelink.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\publish\web.config
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\publish\appsettings.Development.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\publish\appsettings.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\publish\Uigame.deps.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\publish\Uigame.runtimeconfig.json
