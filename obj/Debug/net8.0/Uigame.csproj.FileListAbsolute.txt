@@ -171,3 +171,9 @@ C:\Users\nguye\Uigame\obj\Debug\net8.0\refint\Uigame.dll
 C:\Users\nguye\Uigame\obj\Debug\net8.0\Uigame.pdb
 C:\Users\nguye\Uigame\obj\Debug\net8.0\Uigame.genruntimeconfig.cache
 C:\Users\nguye\Uigame\obj\Debug\net8.0\ref\Uigame.dll
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\web.config
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\appsettings.Development.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\appsettings.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\Uigame.deps.json
+C:\Users\nguye\Uigame\bin\Debug\net8.0\publish\Uigame.runtimeconfig.json
+C:\Users\nguye\Uigame\obj\Debug\net8.0\Uigame.sourcelink.json

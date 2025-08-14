@@ -8,7 +8,7 @@ using Uigame.Service;
 var builder = WebApplication.CreateBuilder(args);
 
 // ✅ Dùng localhost thay vì 0.0.0.0
-builder.WebHost.UseUrls("http://localhost:5294"); // ← đã sửa tại đây
+builder.WebHost.UseUrls("http://0.0.0.0:5294"); // ← đã sửa tại đây
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
