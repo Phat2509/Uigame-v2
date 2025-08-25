@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Uigame")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+727210bae6b455670c70ceb6bad2185ed2e53e08")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c673d49b591889440e1ee5b1687ae0badf2cc31")]
 [assembly: System.Reflection.AssemblyProductAttribute("Uigame")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Uigame")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

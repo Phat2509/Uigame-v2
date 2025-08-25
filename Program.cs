@@ -7,14 +7,14 @@ using Uigame.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ✅ Dùng localhost thay vì 0.0.0.0
-builder.WebHost.UseUrls("http://0.0.0.0:5294"); // ← đã sửa tại đây
+// ✅ Cho phép API chạy ngoài LAN
+builder.WebHost.UseUrls("http://0.0.0.0:5294");
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Cấu hình CORS
+// ✅ CORS
 var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
 builder.Services.AddCors(options =>
 {
@@ -27,11 +27,13 @@ builder.Services.AddCors(options =>
                       });
 });
 
-// Cấu hình DB + DI
-builder.Services.Configure<DbSettings>(builder.Configuration.GetSection("DbSettings"));
-builder.Services.AddDbContext<GameDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetSection("DbSettings:ConnectionString").Value));
+// ✅ Lấy connection string từ appsettings.json
+var connectionString = builder.Configuration.GetSection("DbSettings:ConnectionString").Value;
 
+builder.Services.AddDbContext<GameDbContext>(options =>
+    options.UseSqlServer(connectionString));
+
+// ✅ Đăng ký DI
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<IDatTenService, DatTenService>();
 builder.Services.AddScoped<IUserService, UserService>();
@@ -40,12 +42,14 @@ builder.Services.AddScoped<IUserProgressService, UserProgressService>();
 
 var app = builder.Build();
 
+// ✅ Khởi tạo DB context (nếu cần migrate)
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<GameDbContext>();
+    // context.Database.Migrate(); // Bật nếu muốn auto migrate
 }
 
-// Use CORS
+// ✅ Middleware
 app.UseCors(MyAllowSpecificOrigins);
 
 if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
@@ -53,7 +57,6 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-// app.UseHttpsRedirection(); // Không bắt buộc
 
 app.MapControllers();
 app.Run();
