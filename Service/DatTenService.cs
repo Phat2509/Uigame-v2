@@ -16,7 +16,7 @@ namespace Uigame.Services
 
         public async Task<bool> DatTenAsync(DatTenDTO dto)
         {
-            var user = await _context.Users.FindAsync(dto.UserId);
+            var user = await _context.NguoiDung.FindAsync(dto.UserId);
             if (user == null)
                 return false;
 
