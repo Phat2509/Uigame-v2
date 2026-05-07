@@ -25,7 +25,7 @@ Request:
 
 Response:
 {
-  "message": "Login success",
+  "message": "Đăng nhập thành công!",
   "token": "..."
 }
 
