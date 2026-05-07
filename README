@@ -1,0 +1,34 @@
+# Game Backend API (.NET)
+
+## Mô tả
+Backend cho game, xử lý quản lý người dùng và dữ liệu trò chơi.
+
+## Công nghệ
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server
+
+## Chức năng
+- Đăng ký / đăng nhập
+- Quản lý người chơi
+- Cập nhật tiến trình (progress)
+- Cài đặt camera
+
+## API ví dụ
+
+### POST /login
+Request:
+{
+  "username": "test",
+  "password": "123"
+}
+
+Response:
+{
+  "message": "Login success",
+  "token": "..."
+}
+
+## Cách chạy
+- Mở project
+- dotnet run
