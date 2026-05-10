@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\nguye\\Uigame\\Uigame.csproj": {}
+    "E:\\GitHub\\Uigame-v2\\Uigame.csproj": {}
   },
   "projects": {
-    "C:\\Users\\nguye\\Uigame\\Uigame.csproj": {
+    "E:\\GitHub\\Uigame-v2\\Uigame.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\nguye\\Uigame\\Uigame.csproj",
+        "projectUniqueName": "E:\\GitHub\\Uigame-v2\\Uigame.csproj",
         "projectName": "Uigame",
-        "projectPath": "C:\\Users\\nguye\\Uigame\\Uigame.csproj",
+        "projectPath": "E:\\GitHub\\Uigame-v2\\Uigame.csproj",
         "packagesPath": "C:\\Users\\nguye\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\nguye\\Uigame\\obj\\",
+        "outputPath": "E:\\GitHub\\Uigame-v2\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\nguye\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -45,7 +45,7 @@
           "dependencies": {
             "MailKit": {
               "target": "Package",
-              "version": "[4.12.0, )"
+              "version": "[4.16.0, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
@@ -90,7 +90,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.420/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
