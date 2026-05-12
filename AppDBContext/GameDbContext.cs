@@ -8,7 +8,6 @@ namespace Uigame.appDBContext
         public GameDbContext(DbContextOptions<GameDbContext> options) : base(options) { }
 
         public DbSet<Register> NguoiDung { get; set; }
-        public DbSet<Register> Users { get; set; }
 
         public DbSet<UserCameraSettings> UserCameraSettings { get; set; }
 

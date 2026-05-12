@@ -120,3 +120,10 @@ WHERE Score IS NULL;
 
 ALTER LOGIN sa ENABLE;
 ALTER LOGIN sa WITH PASSWORD = '123456789';
+
+
+INSERT INTO NguoiDung (Username, Password, Email)
+VALUES ('test', '123', 'test@gmail.com')
+
+DROP TABLE UserCameraSettings
+DROP DATABASE game
