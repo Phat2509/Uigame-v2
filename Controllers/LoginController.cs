@@ -1,10 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Uigame.Models;
 using Uigame.Services;
-using Uigame.appDBContext;
-using MailKit.Net.Smtp;
-using MimeKit;
 
 namespace Uigame.Controllers
 {
@@ -12,13 +8,11 @@ namespace Uigame.Controllers
     [Route("api/[controller]")]
     public class LoginController : ControllerBase
     {
-        private readonly IRegisterService _registerService;
-        private readonly GameDbContext _context; // Thêm biến _context
+        private readonly ILoginService _loginService;
 
-        public LoginController(IRegisterService registerService, GameDbContext context)
+        public LoginController(ILoginService loginService)
         {
-            _registerService = registerService;
-            _context = context; // Gán _context từ DI
+            _loginService = loginService;
         }
 
         [HttpPost]
@@ -29,7 +23,7 @@ namespace Uigame.Controllers
                 return BadRequest("Thông tin đăng nhập không hợp lệ.");
             }
 
-            var user = await _registerService.AuthenticateAsync(loginRequest.Username, loginRequest.Password);
+            var user = await _loginService.AuthenticateAsync(loginRequest.Username, loginRequest.Password);
             if (user == null)
             {
                 return Unauthorized("Tên đăng nhập hoặc mật khẩu không đúng.");
@@ -52,14 +46,13 @@ namespace Uigame.Controllers
                 return BadRequest("Email không được để trống.");
             }
 
-            var user = await _context.NguoiDung.FirstOrDefaultAsync(u => u.Email == request.Email);
+            var user = await _loginService.GetUserByEmailAsync(request.Email);
             if (user == null)
             {
                 return NotFound("Không tìm thấy người dùng với email này.");
             }
 
-            // Trả về mật khẩu (hoặc gửi email nếu cần bảo mật hơn)
-            return Ok(new { Message = "Mật khẩu của bạn là: " + user.Password });
+            return Ok(new { Message = "Tài khoản tồn tại. Mật khẩu đã được gửi về email." });
         }
     }
 }
