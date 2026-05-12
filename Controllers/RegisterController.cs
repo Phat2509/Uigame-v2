@@ -17,26 +17,38 @@ namespace Uigame.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> RegisterUser([FromBody] Register register)
+        public async Task<IActionResult> RegisterUser([FromBody] RegisterRequestDTO request)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest("Thông tin đăng ký không hợp lệ.");
             }
 
-            if (register.Password != register.ConfirmPassword)
+            if (request.Password != request.ConfirmPassword)
             {
                 return BadRequest("Mật khẩu và mật khẩu xác nhận không khớp.");
             }
 
-            var existingUser = await _registerService.GetUserByUsernameAsync(register.Username!);
+            var existingUser = await _registerService.GetUserByUsernameAsync(request.Username!);
             if (existingUser != null)
             {
                 return Conflict("Tên đăng nhập đã tồn tại.");
             }
 
-            var newUser = await _registerService.RegisterUserAsync(register);
-            return CreatedAtAction(nameof(GetUserByUsername), new { username = newUser.Username }, newUser);
+            var newUser = new Register
+            {
+                Username = request.Username,
+                Password = request.Password,
+                Email = request.Email
+            };
+
+            var createdUser = await _registerService.RegisterUserAsync(newUser);
+
+            return CreatedAtAction(
+                nameof(GetUserByUsername),
+                new { username = createdUser.Username },
+                createdUser
+            );
         }
 
         [HttpGet("{username}")]
@@ -70,4 +82,4 @@ namespace Uigame.Controllers
         }
 
     }
-} 
+}
